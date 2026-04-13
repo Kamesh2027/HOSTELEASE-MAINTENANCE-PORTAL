@@ -1,7 +1,11 @@
 const Laundry = require("../models/Laundry");
 
 exports.createLaundry = async (req, res) => {
-  try { const l = await Laundry.create({ student: req.user._id, items: req.body.items }); res.json(l); }
+  try {
+    const { items, date, time } = req.body;
+    const l = await Laundry.create({ student: req.user._id, items, date, time });
+    res.json(l);
+  }
   catch (err) { console.error(err); res.status(500).json({ msg: "Server error" }); }
 };
 

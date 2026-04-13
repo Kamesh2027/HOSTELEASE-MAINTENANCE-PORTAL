@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import API from "../../api";
 
 export default function StudentRooms() {
-    const [viewRoomModal, setViewRoomModal] = useState(false);
+  const [viewRoomModal, setViewRoomModal] = useState(false);
   const [rooms, setRooms] = useState([]);
   const [search, setSearch] = useState("");
   const [hostelFilter, setHostelFilter] = useState("");

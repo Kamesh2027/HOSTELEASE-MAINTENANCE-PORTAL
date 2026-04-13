@@ -1,12 +1,15 @@
 // src/pages/Login.js
+
 import React, { useState } from "react";
 import Modal from "../components/Modal";
 import API from "../api";
 import { useNavigate } from "react-router-dom";
 
+
 export default function Login() {
   const navigate = useNavigate();
   const [form, setForm] = useState({ email: "", password: "" });
+  const [modal, setModal] = useState({ open: false, message: '' });
 
   const submit = async (e) => {
     e.preventDefault();
@@ -31,15 +34,6 @@ export default function Login() {
           "Student: student1@hostelease.com / student123";
       }
       setModal({ open: true, message: msg });
-      const [modal, setModal] = useState({ open: false, message: '' });
-      // ...existing code...
-      <Modal
-        open={modal.open}
-        title="Notification"
-        message={modal.message}
-        confirmText="OK"
-        onConfirm={() => setModal({ open: false, message: '' })}
-      />
     }
   };
 
@@ -146,6 +140,13 @@ export default function Login() {
               </button>
             </div>
           </form>
+          <Modal
+            open={modal.open}
+            title="Notification"
+            message={modal.message}
+            confirmText="OK"
+            onConfirm={() => setModal({ open: false, message: '' })}
+          />
         </div>
       </div>
     </div>
